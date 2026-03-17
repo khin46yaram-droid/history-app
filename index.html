@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History with KC Kumawat</title>
+    <style>
+        /* Dark Theme & Styling */
+        body { font-family: 'Arial', sans-serif; margin: 0; background-color: #121212; color: white; text-align: center; }
+        
+        /* Header & Big Logo */
+        header { background: linear-gradient(180deg, #000 0%, #1a1a1a 100%); padding: 40px 20px; border-bottom: 3px solid #edba12; }
+        .logo { 
+            width: 180px; /* Logo ko bada kiya gaya hai */
+            height: 180px; 
+            border-radius: 50%; 
+            border: 5px solid #edba12; 
+            box-shadow: 0 0 25px rgba(237, 186, 18, 0.4);
+            object-fit: cover;
+        }
+        h1 { font-size: 26px; margin: 15px 0 5px; color: #fff; letter-spacing: 1px; }
+        .tagline { color: #edba12; font-size: 14px; font-weight: bold; margin-bottom: 10px; }
+
+        /* Navigation Grid */
+        .menu-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 12px; 
+            padding: 20px; 
+            max-width: 600px; 
+            margin: auto; 
+        }
+        .menu-item { 
+            background: #222; 
+            padding: 25px 10px; 
+            border-radius: 15px; 
+            font-weight: bold;
+            cursor: pointer; 
+            transition: 0.3s;
+            border: 1px solid #333;
+            font-size: 16px;
+        }
+        .menu-item:hover { background: #edba12; color: #000; border-color: #fff; }
+        .menu-item i { display: block; font-size: 28px; margin-bottom: 10px; }
+
+        /* Sections Area */
+        .content-area { padding: 20px; max-width: 600px; margin: auto; }
+        .section { display: none; background: #1e1e1e; padding: 25px; border-radius: 20px; border: 1px solid #333; animation: slideUp 0.4s ease; }
+        .active { display: block; }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* Video & Buttons */
+        .video-container { margin-top: 15px; border-radius: 12px; overflow: hidden; border: 2px solid #333; }
+        .btn-main { 
+            display: block; 
+            background: #ff0000; 
+            color: white; 
+            padding: 15px; 
+            text-decoration: none; 
+            border-radius: 10px; 
+            margin: 10px 0; 
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .btn-whatsapp { background: #25d366; }
+        .qr-img { width: 100%; max-width: 250px; border: 8px solid white; border-radius: 10px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.jpg" alt="KC Kumawat Logo" class="logo">
+    <h1>HISTORY WITH KC KUMAWAT</h1>
+    <p class="tagline">इतिहास की नई समझ, अब आपके हाथ में</p>
+</header>
+
+<div class="menu-grid">
+    <div class="menu-item" onclick="show('info')">ℹ️<br>Information</div>
+    <div class="menu-item" onclick="show('course')">📺<br>Courses</div>
+    <div class="menu-item" onclick="show('payment')">💰<br>Payment</div>
+    <div class="menu-item" onclick="show('chat')">💬<br>Chat</div>
+    <div class="menu-item" onclick="show('other')" style="grid-column: span 2;">🔗 YouTube & Others</div>
+</div>
+
+<div class="content-area">
+    <div id="info" class="section active">
+        <h2 style="color: #edba12;">Information</h2>
+        <p>Namaste! Main Khemchand Kumawat. Is app par aapko History ke notes, lectures aur RPSC preparation se judi sabhi jankari milegi.</p>
+    </div>
+
+    <div id="course" class="section">
+        <h2 style="color: #edba12;">Video Lectures</h2>
+        <p>Latest Video dekhein:</p>
+        <div class="video-container">
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed?listType=user_uploads&list=historywithkckumawat" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <a href="https://youtube.com/@historywithkckumawat?si=LtCDUvPJoa5PinmW" class="btn-main" target="_blank">Saare Videos Dekhein</a>
+    </div>
+
+    <div id="payment" class="section">
+        <h2 style="color: #edba12;">Fees Payment</h2>
+        <p>Scan karke payment karein:</p>
+        <img src="qr.jpg" alt="Payment QR" class="qr-img">
+        <p style="font-size: 12px; margin-top: 10px;">Payment ke baad screenshot WhatsApp par bhejein.</p>
+    </div>
+
+    <div id="chat" class="section">
+        <h2 style="color: #edba12;">Help & Support</h2>
+        <p>Doubt puchne ke liye niche click karein:</p>
+        <a href="https://wa.me/917976425791" class="btn-main btn-whatsapp" target="_blank">WhatsApp Chat karein</a>
+    </div>
+
+    <div id="other" class="section">
+        <h2 style="color: #edba12;">Follow Us</h2>
+        <a href="https://youtube.com/@historywithkckumawat?si=LtCDUvPJoa5PinmW" class="btn-main" target="_blank">YouTube Channel</a>
+        <p>Class 8, 9, 10 Board Exam Special Notes</p>
+    </div>
+</div>
+
+<script>
+    function show(id) {
+        let sections = document.getElementsByClassName('section');
+        for (let s of sections) s.classList.remove('active');
+        document.getElementById(id).classList.add('active');
+        // Screen ko niche scroll karega taaki content dikhe
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
